@@ -1,0 +1,833 @@
+{
+ "actualizado": "26/11/2026",
+ "gaveteros": [
+  {
+   "casillas": [
+    {
+     "codigos": [
+      "4011",
+      "4012",
+      "4023",
+      "4068"
+     ],
+     "titulo": "NAND"
+    },
+    {
+     "codigos": [
+      "4000",
+      "4001",
+      "4002",
+      "4025",
+      "4078"
+     ],
+     "titulo": "NOR"
+    },
+    {
+     "codigos": [
+      "4071",
+      "4072",
+      "4073",
+      "4075",
+      "4081",
+      "4082"
+     ],
+     "titulo": "AND / OR"
+    },
+    {
+     "codigos": [
+      "4007",
+      "4019",
+      "4030",
+      "4048",
+      "4070",
+      "4077",
+      "4085",
+      "4086"
+     ],
+     "titulo": "XOR / Especiales"
+    },
+    {
+     "codigos": [
+      "4009",
+      "4010",
+      "4041",
+      "4049",
+      "4050",
+      "4069",
+      "4502",
+      "4503",
+      "4504",
+      "4572"
+     ],
+     "titulo": "Inversores / Buffers"
+    },
+    {
+     "codigos": [
+      "4093",
+      "40106",
+      "40107",
+      "40109",
+      "4503",
+      "4584"
+     ],
+     "titulo": "Schmitt / 3-Estados"
+    },
+    {
+     "codigos": [
+      "4013",
+      "4027",
+      "4042",
+      "4043",
+      "4044",
+      "4076",
+      "4099",
+      "40174",
+      "40175",
+      "4508"
+     ],
+     "titulo": "Flip-Flops / Latches"
+    },
+    {
+     "codigos": [
+      "4020",
+      "4024",
+      "4040",
+      "4060",
+      "4520"
+     ],
+     "titulo": "Contadores Binarios"
+    },
+    {
+     "codigos": [
+      "4017",
+      "4018",
+      "4022",
+      "4029",
+      "4510",
+      "4516",
+      "4518",
+      "4522",
+      "4526"
+     ],
+     "titulo": "Contadores Década"
+    },
+    {
+     "codigos": [
+      "4006",
+      "4014",
+      "4015",
+      "4021",
+      "4031",
+      "4034",
+      "4035",
+      "4094",
+      "4517"
+     ],
+     "titulo": "Reg. Desplazamiento"
+    },
+    {
+     "codigos": [
+      "4026",
+      "4028",
+      "4033",
+      "4054",
+      "4055",
+      "4056",
+      "4511",
+      "4513",
+      "4514",
+      "4515",
+      "4543"
+     ],
+     "titulo": "Decodif. / Display"
+    },
+    {
+     "codigos": [
+      "4051",
+      "4052",
+      "4053",
+      "4067",
+      "4097"
+     ],
+     "titulo": "Mux / Demux Analóg."
+    },
+    {
+     "codigos": [
+      "4016",
+      "4066",
+      "4512",
+      "4519",
+      "4539"
+     ],
+     "titulo": "Interrupt. Bilaterales"
+    },
+    {
+     "codigos": [
+      "4046",
+      "4047",
+      "4098",
+      "4528",
+      "4538",
+      "4541",
+      "145106"
+     ],
+     "titulo": "Timers / Osc. / PLL"
+    },
+    {
+     "codigos": [
+      "4008",
+      "4032",
+      "4038",
+      "4063",
+      "4089",
+      "4527",
+      "4585"
+     ],
+     "titulo": "Aritmética / Comp."
+    },
+    {
+     "codigos": [
+      "40100",
+      "40101",
+      "40102",
+      "40103",
+      "40104",
+      "40105",
+      "4531",
+      "4532",
+      "145026",
+      "145027"
+     ],
+     "titulo": "Codificadores / Varios"
+    }
+   ],
+   "cols": 4,
+   "filas": 4,
+   "nombre": "Gavetero CMOS",
+   "orden": 1,
+   "id": "cmos"
+  },
+  {
+   "casillas": [
+    {
+     "codigos": [
+      "7400",
+      "7401",
+      "7403",
+      "7410",
+      "7412",
+      "7420",
+      "7422",
+      "7430",
+      "7437",
+      "7438"
+     ],
+     "titulo": "NAND"
+    },
+    {
+     "codigos": [
+      "7402",
+      "7425",
+      "7427",
+      "7428",
+      "7433"
+     ],
+     "titulo": "NOR"
+    },
+    {
+     "codigos": [
+      "7408",
+      "7409",
+      "7411",
+      "7415",
+      "7421",
+      "7432"
+     ],
+     "titulo": "AND / OR"
+    },
+    {
+     "codigos": [
+      "7451",
+      "7454",
+      "7486",
+      "74136",
+      "74266"
+     ],
+     "titulo": "XOR / Especiales"
+    },
+    {
+     "codigos": [
+      "7404",
+      "7405",
+      "7406",
+      "7407",
+      "7416",
+      "7417"
+     ],
+     "titulo": "Inversores / Buffers"
+    },
+    {
+     "codigos": [
+      "7413",
+      "7414",
+      "74132"
+     ],
+     "titulo": "Schmitt Trigger"
+    },
+    {
+     "codigos": [
+      "74125",
+      "74126",
+      "8094",
+      "74240",
+      "74241",
+      "74244",
+      "74365",
+      "74367"
+     ],
+     "titulo": "Drivers Bus 3-Est."
+    },
+    {
+     "codigos": [
+      "74242",
+      "74243",
+      "74245",
+      "74640",
+      "74645"
+     ],
+     "titulo": "Transceptores Bus"
+    },
+    {
+     "codigos": [
+      "7473",
+      "7474",
+      "7476",
+      "74107",
+      "74109",
+      "74112"
+     ],
+     "titulo": "Flip-Flops (D / J-K)"
+    },
+    {
+     "codigos": [
+      "7475",
+      "74173",
+      "74174",
+      "74175",
+      "74259",
+      "74273",
+      "74373",
+      "74374",
+      "74573",
+      "74574"
+     ],
+     "titulo": "Latches y Registros"
+    },
+    {
+     "codigos": [
+      "7490",
+      "7492",
+      "7493",
+      "74196",
+      "74390",
+      "74393"
+     ],
+     "titulo": "Contadores Asínc."
+    },
+    {
+     "codigos": [
+      "74160",
+      "74161",
+      "74162",
+      "74163",
+      "74190",
+      "74191",
+      "74192",
+      "74193"
+     ],
+     "titulo": "Contadores Sínc."
+    },
+    {
+     "codigos": [
+      "7491",
+      "7495",
+      "74164",
+      "74165",
+      "74166",
+      "74194",
+      "74195",
+      "74595"
+     ],
+     "titulo": "Reg. Desplazamiento"
+    },
+    {
+     "codigos": [
+      "7442",
+      "7445",
+      "7446",
+      "7447",
+      "7448",
+      "74138",
+      "74139",
+      "74154",
+      "74247"
+     ],
+     "titulo": "Decodif. / Display"
+    },
+    {
+     "codigos": [
+      "74147",
+      "74148",
+      "74150",
+      "74151",
+      "74153",
+      "74157",
+      "74158",
+      "74251",
+      "74257"
+     ],
+     "titulo": "Mux y Codificadores"
+    },
+    {
+     "codigos": [
+      "7483",
+      "7485",
+      "74121",
+      "74122",
+      "74123",
+      "74181",
+      "74283",
+      "74688"
+     ],
+     "titulo": "Aritmética y Timers"
+    }
+   ],
+   "cols": 4,
+   "filas": 4,
+   "nombre": "Gavetero TTL",
+   "orden": 2,
+   "id": "ttl"
+  },
+  {
+   "casillas": [
+    {
+     "codigos": [],
+     "titulo": "Puentes rectificadores"
+    },
+    {
+     "codigos": [
+      "1N4007"
+     ],
+     "titulo": "Rectificador 1 A 1000 V"
+    },
+    {
+     "codigos": [
+      "1N4005"
+     ],
+     "titulo": "Rectificador 1 A 600 V"
+    },
+    {
+     "codigos": [
+      "1N4148"
+     ],
+     "titulo": "Señal rápido"
+    },
+    {
+     "codigos": [
+      "1N5408"
+     ],
+     "titulo": "Rectificador 3 A 1000 V"
+    },
+    {
+     "codigos": [
+      "1N5404"
+     ],
+     "titulo": "Rectificador 3 A 400 V"
+    },
+    {
+     "codigos": [
+      "1N5402"
+     ],
+     "titulo": "Rectificador 3 A 200 V"
+    },
+    {
+     "codigos": [
+      "1N5401"
+     ],
+     "titulo": "Rectificador 3 A 100 V"
+    },
+    {
+     "codigos": [],
+     "titulo": "Ultra fast"
+    },
+    {
+     "codigos": [],
+     "titulo": "Schottky"
+    },
+    {
+     "codigos": [
+      "ER306",
+      "FR302"
+     ],
+     "titulo": "Recuperación rápida 3 A"
+    },
+    {
+     "codigos": [
+      "6A10"
+     ],
+     "titulo": "Rectificador 6 A 1000 V"
+    },
+    {
+     "codigos": [],
+     "titulo": "Hyper fast"
+    },
+    {
+     "codigos": [],
+     "titulo": "Germanio"
+    },
+    {
+     "codigos": [],
+     "titulo": "Varicap"
+    },
+    {
+     "codigos": [],
+     "titulo": "TVS"
+    }
+   ],
+   "cols": 4,
+   "filas": 4,
+   "nombre": "Diodos",
+   "orden": 3,
+   "id": "diodos"
+  },
+  {
+   "casillas": [
+    {
+     "codigos": [
+      "LT1129",
+      "LM1084",
+      "CYT8117TA",
+      "LMS8117 ADJ"
+     ],
+     "titulo": "LDO / ajustables"
+    },
+    {
+     "codigos": [
+      "78R35",
+      "78R33",
+      "78033",
+      "LT1086",
+      "1117S33"
+     ],
+     "titulo": "Fijo de 3,3 V"
+    },
+    {
+     "codigos": [
+      "7905"
+     ],
+     "titulo": "Fijo de −5 V"
+    },
+    {
+     "codigos": [
+      "7805",
+      "LM340-5",
+      "78L05",
+      "LM2940-5.0"
+     ],
+     "titulo": "Fijo de 5 V"
+    },
+    {
+     "codigos": [
+      "7906",
+      "7806"
+     ],
+     "titulo": "Fijo de 6 V"
+    },
+    {
+     "codigos": [
+      "7808",
+      "78L08"
+     ],
+     "titulo": "Fijo de 8 V"
+    },
+    {
+     "codigos": [
+      "7809",
+      "7909",
+      "78L09"
+     ],
+     "titulo": "Fijo de 9 V"
+    },
+    {
+     "codigos": [
+      "7810"
+     ],
+     "titulo": "Fijo de 10 V"
+    },
+    {
+     "codigos": [
+      "7812",
+      "78R12",
+      "7812R",
+      "LM340-12"
+     ],
+     "titulo": "Fijo de 12 V"
+    },
+    {
+     "codigos": [
+      "7815",
+      "7915"
+     ],
+     "titulo": "Fijo de 15 V"
+    },
+    {
+     "codigos": [
+      "7818"
+     ],
+     "titulo": "Fijo de 18 V"
+    },
+    {
+     "codigos": [
+      "7924",
+      "7824"
+     ],
+     "titulo": "Fijo de 24 V"
+    },
+    {
+     "codigos": [
+      "7912"
+     ],
+     "titulo": "Fijo de −12 V"
+    },
+    {
+     "codigos": [
+      "LM317T",
+      "LM317A",
+      "LM337T"
+     ],
+     "titulo": "LM317 / LM337 · Ajustables 1,5 A (+ y −)"
+    },
+    {
+     "codigos": [
+      "LM350",
+      "LM350K"
+     ],
+     "titulo": "LM350 · Ajustable positivo 3 A"
+    },
+    {
+     "codigos": [
+      "LM323K"
+     ],
+     "titulo": "LM323K · Fijo 5 V 3 A"
+    }
+   ],
+   "cols": 4,
+   "filas": 4,
+   "nombre": "Reguladores de tensión lineales",
+   "orden": 4,
+   "id": "reguladores-lineales"
+  },
+  {
+   "casillas": [
+    {
+     "codigos": [
+      "100R",
+      "101"
+     ],
+     "titulo": "100 Ω"
+    },
+    {
+     "codigos": [
+      "1K",
+      "102"
+     ],
+     "titulo": "1 kΩ"
+    },
+    {
+     "codigos": [
+      "10K",
+      "103"
+     ],
+     "titulo": "10 kΩ"
+    },
+    {
+     "codigos": [
+      "100K",
+      "104"
+     ],
+     "titulo": "100 kΩ"
+    },
+    {
+     "codigos": [
+      "200R",
+      "201"
+     ],
+     "titulo": "200 Ω"
+    },
+    {
+     "codigos": [
+      "2K",
+      "202"
+     ],
+     "titulo": "2 kΩ"
+    },
+    {
+     "codigos": [
+      "20K",
+      "203"
+     ],
+     "titulo": "20 kΩ"
+    },
+    {
+     "codigos": [
+      "200K",
+      "204"
+     ],
+     "titulo": "200 kΩ"
+    },
+    {
+     "codigos": [
+      "500R",
+      "501"
+     ],
+     "titulo": "500 Ω"
+    },
+    {
+     "codigos": [
+      "5K",
+      "502"
+     ],
+     "titulo": "5 kΩ"
+    },
+    {
+     "codigos": [
+      "50K",
+      "503"
+     ],
+     "titulo": "50 kΩ"
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    },
+    {
+     "codigos": [
+      "1M",
+      "105"
+     ],
+     "titulo": "1 MΩ"
+    }
+   ],
+   "cols": 4,
+   "filas": 4,
+   "nombre": "Preset / Trimpot",
+   "orden": 5,
+   "id": "preset-trimpot"
+  },
+  {
+   "casillas": [
+    {
+     "codigos": [],
+     "titulo": ""
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    },
+    {
+     "codigos": [
+      "5V1",
+      "5.1V",
+      "1N5231",
+      "1N751"
+     ],
+     "titulo": "Zener 5,1 V ½ W"
+    },
+    {
+     "codigos": [
+      "5V6",
+      "5.6V",
+      "1N4734"
+     ],
+     "titulo": "Zener 5,6 V 1 W"
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    },
+    {
+     "codigos": [
+      "8V2",
+      "8.2V",
+      "1N4738"
+     ],
+     "titulo": "Zener 8,2 V 1 W"
+    },
+    {
+     "codigos": [
+      "9V1",
+      "9.1V",
+      "1N4739"
+     ],
+     "titulo": "Zener 9,1 V 1 W"
+    },
+    {
+     "codigos": [
+      "15V",
+      "1N4744"
+     ],
+     "titulo": "Zener 15 V 1 W"
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    }
+   ],
+   "cols": 4,
+   "filas": 4,
+   "nombre": "Zener",
+   "orden": 6,
+   "id": "zener"
+  }
+ ]
+}

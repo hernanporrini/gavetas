@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿En qué gaveta?</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d4e89">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+/* VOICE: herramienta de taller, directa, rápida con una mano
+   IDEA: el frente de un gavetero de piezas, marco de plástico azul y etiquetas blancas
+   PICTURE: el gavetero dibujado en grilla con la casilla buscada encendida en amarillo
+   COLOUR and TYPE: azul gavetero, papel de etiqueta, amarillo de resaltador; Barlow Condensed + Barlow
+   LAYOUT: buscador arriba, resultado con grilla debajo, lista de gaveteros al final */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef1f5,#0f141b);--ink:light-dark(#141a22,#e8edf3);--muted:light-dark(#5b6675,#9aa6b5);
+--frame:light-dark(#1d4e89,#1b3f6b);--frame2:light-dark(#163d6c,#132f51);--label:light-dark(#ffffff,#1a222c);
+--line:light-dark(#d5dbe3,#2a3542);--hi:#f2c230;--hiInk:#2a2100;--danger:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3,.cond{font-family:"Roboto Condensed","Arial Narrow",system-ui,sans-serif;letter-spacing:.01em}
+header{padding-top:max(18px,env(safe-area-inset-top));background:var(--frame);color:#fff;padding:18px max(4vw,14px) 22px;position:sticky;top:0;z-index:5;box-shadow:0 2px 0 var(--frame2)}
+header h1{margin:0 0 10px;font-size:28px;line-height:1.05;font-weight:700}
+.search{display:flex;gap:8px;max-width:760px}
+.search input{flex:1;font:600 20px/1 system-ui,sans-serif;padding:12px 14px;border-radius:10px;border:0;background:#fff;color:#141a22;min-height:50px}
+.search input::-webkit-search-cancel-button{display:none}
+.search input:focus{outline:3px solid var(--hi);outline-offset:1px}
+.search button{min-width:50px;border:0;border-radius:10px;background:var(--frame2);color:#fff;font-size:20px;cursor:pointer}
+main{padding:16px max(4vw,14px) 60px;max-width:1100px;margin:0 auto}
+.status{color:var(--muted);font-size:14px;margin:4px 0 14px}
+.hit{background:var(--label);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;align-items:center}
+.hit .where{font-family:"Roboto Condensed","Arial Narrow",system-ui;font-size:30px;line-height:1.05;font-weight:700}
+.hit .where small{display:block;font-size:17px;font-weight:600;color:var(--muted);margin-top:4px}
+.hit .codes{margin-top:8px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font:600 14px/1 system-ui;padding:5px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.chip.m{background:var(--hi);color:var(--hiInk);border-color:var(--hi)}
+.mini{display:grid;gap:3px;padding:5px;background:var(--frame);border-radius:7px}
+.mini i{display:block;aspect-ratio:2/1;background:#e9eef4;border-radius:2px}
+.mini i.on{background:var(--hi);box-shadow:0 0 0 2px #fff inset}
+.empty{padding:22px;border:2px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 0 10px;flex-wrap:wrap}
+.bar h2{margin:0;font-size:26px}
+.btn{font:600 15px/1 system-ui;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--label);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--frame);color:#fff;border-color:var(--frame)}
+.btn.del{color:var(--danger)}
+.btn:focus-visible,.cell:focus-visible,.gv:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gv{text-align:left;background:var(--label);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;color:var(--ink);font:inherit}
+.gv b{font-family:"Roboto Condensed","Arial Narrow",system-ui;font-size:22px;display:block;line-height:1.1}
+.gv span{color:var(--muted);font-size:14px}
+.cab{background:var(--frame);border-radius:14px;padding:10px;box-shadow:0 6px 0 var(--frame2)}
+.grid{display:grid;gap:8px}
+.cell{cursor:default;background:var(--label);border-radius:6px;min-height:96px;padding:0;border:0;text-align:left;color:var(--ink);font:inherit;display:flex;flex-direction:column;overflow:hidden;cursor:default}
+.cell.edit{cursor:pointer}
+.cell .t{overflow-wrap:anywhere;hyphens:auto;background:light-dark(#e4e9f0,#232d39);font:700 15px/1.15 "Roboto Condensed","Arial Narrow",system-ui;padding:6px 8px}
+.cell .c{padding:6px 8px;font-size:13.5px;line-height:1.35;color:var(--ink)}
+.cell.on{box-shadow:0 0 0 4px var(--hi)}
+.cell.on .t{background:var(--hi);color:var(--hiInk)}
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,94vw);background:var(--label);color:var(--ink)}
+dialog::backdrop{background:rgba(10,15,25,.55)}
+.dlg{padding:18px;display:grid;gap:12px}
+.dlg h3{margin:0;font-size:24px}
+label{font-weight:600;font-size:14px;display:grid;gap:5px}
+.dlg input,.dlg textarea{font:16px/1.4 system-ui;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.dlg textarea{min-height:120px;resize:vertical}
+.hint{color:var(--muted);font-size:13px}
+.row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#141a22;color:#fff;padding:10px 14px;border-radius:10px;display:none;gap:12px;align-items:center;z-index:20;max-width:92vw}
+.toast button{background:none;border:0;color:var(--hi);font:600 15px system-ui;cursor:pointer;min-height:36px}
+@media(max-width:600px){.hit{grid-template-columns:1fr 104px}.hit .where{font-size:25px}.cell{cursor:default;min-height:84px}.cell .c{font-size:12.5px}.grid{gap:5px}}
+@media(prefers-reduced-motion:no-preference){.hit{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<header>
+  <h1>¿En qué gaveta está?</h1>
+  <form class="search" id="f" role="search">
+    <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Ej: 4049, 74LS00, 10K, zener" aria-label="Buscar componente">
+    <button type="button" id="clr" aria-label="Borrar búsqueda">✕</button>
+  </form>
+</header>
+<main>
+  <p class="status" id="st">Cargando gaveteros…</p>
+  <section id="res" aria-live="polite"></section>
+  <div class="bar"><h2 id="vt">Gaveteros</h2><div class="row" id="tools"></div></div>
+  <section id="view"></section>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let gavs=[],current=null,fecha='';
+function keys(raw){
+  let s=String(raw).toUpperCase().replace(/[\s\-\/]/g,'');
+  const out=new Set();if(!s)return out;out.add(s);
+  let t=s.replace(/^[A-Z]+/,'').replace(/[A-Z]+$/,'');
+  const m=t.match(/^(74|54)[A-Z]+(\d+)/);if(m)t='74'+m[2];
+  if(/^54\d{2,4}$/.test(t))t='74'+t.slice(2);
+  if(/^14\d{3}$/.test(t))t=t.slice(1);
+  if(t){out.add(t);if(/^744\d{3,4}$/.test(t))out.add(t.slice(2));}
+  return out;
+}
+function mini(g,idx){let h=`<div class="mini" style="grid-template-columns:repeat(${g.cols},1fr)" aria-hidden="true">`;
+  for(let i=0;i<g.filas*g.cols;i++)h+=`<i class="${i===idx?'on':''}"></i>`;return h+'</div>'}
+function search(){
+  const q=$('q').value.trim(),box=$('res');if(!q){box.innerHTML='';return}
+  const qk=[...keys(q)],ql=q.toLowerCase(),hits=[];
+  for(const g of gavs)(g.casillas||[]).forEach((c,i)=>{
+    if(i>=g.filas*g.cols)return;let score=0;const m=new Set();
+    for(const code of c.codigos||[]){const ck=[...keys(code)];
+      if(ck.some(k=>qk.includes(k))){score=Math.max(score,3);m.add(code)}
+      else if(q.length>=2&&ck.some(k=>qk.some(x=>k.startsWith(x)))){score=Math.max(score,2);m.add(code)}}
+    if(!score&&ql.length>=3&&(String(c.titulo||'')+' '+g.nombre).toLowerCase().includes(ql))score=1;
+    if(score)hits.push({g,i,c,score,m})});
+  hits.sort((a,b)=>b.score-a.score);
+  if(!hits.length){box.innerHTML=`<div class="empty">No encontré «${esc(q)}» en ningún gavetero.</div>`;return}
+  box.innerHTML=hits.slice(0,30).map(h=>`<div class="hit"><div>
+    <div class="where cond">${esc(h.g.nombre)} · casilla ${h.i+1}<small>${esc(h.c.titulo||'Sin título')} — fila ${Math.floor(h.i/h.g.cols)+1}, columna ${h.i%h.g.cols+1}</small></div>
+    <div class="codes">${(h.c.codigos||[]).map(x=>`<span class="chip ${h.m.has(x)?'m':''}">${esc(x)}</span>`).join('')}</div>
+  </div>${mini(h.g,h.i)}</div>`).join('')+(hits.length>30?`<p class="status">Y ${hits.length-30} resultados más: afiná la búsqueda.</p>`:'');
+}
+function render(){
+  const v=$('view');
+  $('tools').innerHTML=current?'<button class="btn" id="back" type="button">← Todos</button>':'';
+  if(current){const g=gavs.find(x=>x.id===current);$('vt').textContent=g.nombre;
+    let h=`<div class="cab"><div class="grid" style="grid-template-columns:repeat(${g.cols},minmax(0,1fr))">`;
+    for(let i=0;i<g.filas*g.cols;i++){const c=(g.casillas||[])[i]||{};
+      h+=`<div class="cell"><span class="t">${i+1}. ${esc(c.titulo||'')}</span><span class="c">${esc((c.codigos||[]).join(', '))}</span></div>`}
+    v.innerHTML=h+'</div></div>';
+  }else{$('vt').textContent='Gaveteros';
+    v.innerHTML=gavs.length?`<div class="list">${gavs.map(g=>`<button type="button" class="gv" data-g="${esc(g.id)}"><b>${esc(g.nombre)}</b><span>${g.filas}×${g.cols} · ${(g.casillas||[]).filter(c=>(c.codigos||[]).length||c.titulo).length} casillas con datos</span></button>`).join('')}</div>`:'<div class="empty">No hay gaveteros cargados.</div>'}
+  search();
+}
+$('view').addEventListener('click',e=>{const b=e.target.closest('.gv');if(b){current=b.dataset.g;render();scrollTo({top:0})}});
+$('tools').addEventListener('click',e=>{if(e.target.id==='back'){current=null;render()}});
+$('q').addEventListener('input',search);$('f').addEventListener('submit',e=>{e.preventDefault();$('q').blur()});
+$('clr').onclick=()=>{$('q').value='';search();$('q').focus()};
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+  gavs=(d.gaveteros||[]).map(g=>({...g,filas:+g.filas||4,cols:+g.cols||4})).sort((a,b)=>(a.orden??999)-(b.orden??999));
+  const n=gavs.reduce((s,g)=>s+(g.casillas||[]).reduce((a,c)=>a+(c.codigos||[]).length,0),0);
+  $('st').textContent=`${gavs.length} gaveteros · ${n} componentes · datos del ${d.actualizado||'?'}`;render();
+}).catch(()=>{$('st').textContent='No pude leer los datos. Abrí la app una vez con internet.'});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

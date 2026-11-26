@@ -1,0 +1,31 @@
+APP "¿EN QUÉ GAVETA?" PARA ANDROID
+==================================
+
+Archivos (subir los 6 juntos, sin carpetas):
+  index.html, data.json, manifest.webmanifest, sw.js, icon-192.png, icon-512.png
+
+1) PUBLICARLA (una sola vez, desde la PC)
+  a. Crear una cuenta gratis en https://github.com
+  b. Arriba a la derecha: "+" > "New repository".
+     Nombre: gavetas  ·  Public  ·  "Create repository".
+  c. En el repositorio nuevo: "uploading an existing file"
+     (o "Add file" > "Upload files"). Arrastrar los 6 archivos > "Commit changes".
+  d. "Settings" > "Pages" (menú izquierdo).
+     Source: "Deploy from a branch"  ·  Branch: main  /(root)  > "Save".
+  e. En 1 o 2 minutos la app queda en:
+     https://TU-USUARIO.github.io/gavetas/
+
+  Nota: con la cuenta gratuita el repositorio es público, o sea que
+  cualquiera con el link puede ver el listado de componentes.
+
+2) INSTALARLA EN EL CELULAR
+  a. Abrir ese link en Chrome (con internet).
+  b. Menú ⋮ > "Instalar app" (o "Agregar a pantalla principal").
+  c. Queda el ícono "Gavetas". Abre a pantalla completa y funciona sin internet.
+
+3) ACTUALIZAR EL INVENTARIO
+  a. Claude te genera un data.json nuevo.
+  b. En GitHub: entrar al repositorio > "Add file" > "Upload files" >
+     subir el data.json nuevo > "Commit changes" (reemplaza el anterior).
+  c. En el celular, abrir la app una vez con internet: toma los datos nuevos
+     solo. Abajo del buscador dice la fecha de los datos.

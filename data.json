@@ -1,5 +1,5 @@
 {
- "actualizado": "26/11/2026",
+ "actualizado": "27/11/2026",
  "gaveteros": [
   {
    "casillas": [
@@ -146,6 +146,7 @@
       "4051",
       "4052",
       "4053",
+      "74HC4053",
       "4067",
       "4097"
      ],
@@ -157,7 +158,9 @@
       "4066",
       "4512",
       "4519",
-      "4539"
+      "4539",
+      "CD22100",
+      "M3494"
      ],
      "titulo": "Interrupt. Bilaterales"
     },
@@ -169,7 +172,8 @@
       "4528",
       "4538",
       "4541",
-      "145106"
+      "145106",
+      "MC12017"
      ],
      "titulo": "Timers / Osc. / PLL"
     },
@@ -283,7 +287,8 @@
       "74241",
       "74244",
       "74365",
-      "74367"
+      "74367",
+      "74541"
      ],
      "titulo": "Drivers Bus 3-Est."
     },
@@ -343,7 +348,8 @@
       "74190",
       "74191",
       "74192",
-      "74193"
+      "74193",
+      "MC4316"
      ],
      "titulo": "Contadores Sínc."
     },
@@ -828,6 +834,218 @@
    "nombre": "Zener",
    "orden": 6,
    "id": "zener"
+  },
+  {
+   "casillas": [
+    {
+     "codigos": [
+      "OP177",
+      "CA3140",
+      "LM318"
+     ],
+     "titulo": "Op-amps simples / precisión"
+    },
+    {
+     "codigos": [
+      "TLC2272",
+      "LM4562",
+      "NE5532",
+      "MCP6022",
+      "LM358"
+     ],
+     "titulo": "Op-amps dobles"
+    },
+    {
+     "codigos": [
+      "TL074",
+      "LM324",
+      "AZ324",
+      "LM348"
+     ],
+     "titulo": "Op-amps cuádruples"
+    },
+    {
+     "codigos": [
+      "LM311",
+      "LM339",
+      "LM2901"
+     ],
+     "titulo": "Comparadores"
+    },
+    {
+     "codigos": [
+      "555"
+     ],
+     "titulo": "Timers"
+    },
+    {
+     "codigos": [
+      "XR2206",
+      "MAX038"
+     ],
+     "titulo": "Generadores de función / VCO"
+    },
+    {
+     "codigos": [
+      "XR2211",
+      "567"
+     ],
+     "titulo": "PLL / decodificadores de tono"
+    },
+    {
+     "codigos": [
+      "MT8870",
+      "HM9270"
+     ],
+     "titulo": "Decodificadores DTMF"
+    },
+    {
+     "codigos": [
+      "NE602",
+      "MC1496",
+      "FST3253"
+     ],
+     "titulo": "Mezcladores / RF / SDR"
+    },
+    {
+     "codigos": [
+      "LM380",
+      "TDA2002",
+      "TDA2003",
+      "TDA2005",
+      "TDA7265",
+      "UPC2002"
+     ],
+     "titulo": "Audio · amplificadores de potencia"
+    },
+    {
+     "codigos": [
+      "NE646",
+      "ISD2560"
+     ],
+     "titulo": "Audio · procesamiento y voz"
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    }
+   ],
+   "cols": 4,
+   "filas": 4,
+   "nombre": "Analógicos y audio",
+   "orden": 7,
+   "id": "analogicos"
+  },
+  {
+   "casillas": [
+    {
+     "codigos": [
+      "MAX232",
+      "MC1488",
+      "MCP201"
+     ],
+     "titulo": "Interfaz serie (RS-232 / LIN)"
+    },
+    {
+     "codigos": [
+      "ULN2003",
+      "UDN2983"
+     ],
+     "titulo": "Drivers de potencia (Darlington)"
+    },
+    {
+     "codigos": [
+      "IR2110"
+     ],
+     "titulo": "Drivers de MOSFET / IGBT"
+    },
+    {
+     "codigos": [
+      "MAX1232"
+     ],
+     "titulo": "Supervisores / watchdog"
+    },
+    {
+     "codigos": [
+      "24C04"
+     ],
+     "titulo": "EEPROM serie I2C"
+    },
+    {
+     "codigos": [
+      "25C320",
+      "25LC256"
+     ],
+     "titulo": "EEPROM serie SPI"
+    },
+    {
+     "codigos": [
+      "DS1305"
+     ],
+     "titulo": "Reloj de tiempo real"
+    },
+    {
+     "codigos": [
+      "MC6875"
+     ],
+     "titulo": "Generadores de reloj (6800)"
+    },
+    {
+     "codigos": [
+      "93C46"
+     ],
+     "titulo": "EEPROM serie Microwire"
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    },
+    {
+     "codigos": [],
+     "titulo": ""
+    }
+   ],
+   "cols": 4,
+   "filas": 4,
+   "nombre": "Interfaz, potencia y memorias",
+   "orden": 8,
+   "id": "interfaz"
   }
  ]
 }

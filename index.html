@@ -95,7 +95,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let gavs=[],current=null,fecha='';
 function keys(raw){
-  let s=String(raw).toUpperCase().replace(/[\s\-\/]/g,'');
+  let s=String(raw).toUpperCase().replace(/µ/g,'U').replace(/,/g,'.').replace(/[\s\-\/]/g,'');
   const out=new Set();if(!s)return out;out.add(s);
   let t=s.replace(/^[A-Z]+/,'').replace(/[A-Z]+$/,'');
   const m=t.match(/^(74|54)[A-Z]+(\d+)/);if(m)t='74'+m[2];
@@ -112,11 +112,13 @@ function search(){
   for(const g of gavs)(g.casillas||[]).forEach((c,i)=>{
     if(i>=g.filas*g.cols)return;let score=0;const m=new Set();
     for(const code of c.codigos||[]){const ck=[...keys(code)];
-      if(ck.some(k=>qk.includes(k))){score=Math.max(score,3);m.add(code)}
+      if(ck[0]===qk[0]){score=4;m.add(code)}
+      else if(ck.some(k=>qk.includes(k))){score=Math.max(score,3);m.add(code)}
       else if(q.length>=2&&ck.some(k=>qk.some(x=>k.startsWith(x)))){score=Math.max(score,2);m.add(code)}}
     if(!score&&ql.length>=3&&(String(c.titulo||'')+' '+g.nombre).toLowerCase().includes(ql))score=1;
     if(score)hits.push({g,i,c,score,m})});
   hits.sort((a,b)=>b.score-a.score);
+  if(hits.length&&hits[0].score===4){for(let i=hits.length-1;i>=0;i--)if(hits[i].score<4)hits.splice(i,1)}
   if(!hits.length){box.innerHTML=`<div class="empty">No encontré «${esc(q)}» en ningún gavetero.</div>`;return}
   box.innerHTML=hits.slice(0,30).map(h=>`<div class="hit"><div>
     <div class="where cond">${esc(h.g.nombre)} · casilla ${h.i+1}<small>${esc(h.c.titulo||'Sin título')} — fila ${Math.floor(h.i/h.g.cols)+1}, columna ${h.i%h.g.cols+1}</small></div>
